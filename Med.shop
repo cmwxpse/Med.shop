@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Med Shop — интернет-магазин для взрослых 18+</title>
+<meta name="claude:search" content="Интернет-магазин товаров для взрослых «Med Shop»: каталог интимных товаров с категориями, ценами и кнопками «В корзину». Выглядит как обычный магазин, но купить ничего нельзя и вводить данные негде. Шуточный сайт-пародия.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#faf5f7;--card:#fff;--ink:#241522;--mute:#76627a;--brand:#b8265f;--soft:#f3e4ea;--line:#e6d3dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170d16;--card:#241522;--ink:#f6e9ef;--mute:#b79ab2;--brand:#ee5b92;--soft:#33203a;--line:#43294a}}
+:root[data-theme="dark"]{--bg:#170d16;--card:#241522;--ink:#f6e9ef;--mute:#b79ab2;--brand:#ee5b92;--soft:#33203a;--line:#43294a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif;margin:0}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-size:26px;font-weight:700;letter-spacing:.5px}
+.logo span{color:var(--brand)}
+.cartbtn{background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 16px;font-weight:700}
+main{max-width:1040px;margin:0 auto;padding:0 20px 40px}
+.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.15;max-width:16em}
+.hero p{max-width:36em;color:var(--mute);margin:14px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.filters button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 15px}
+.filters button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pic{aspect-ratio:4/3;border-radius:6px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:13px}
+.card h3{font-size:17px;line-height:1.3}
+.card p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.price{font-weight:700;font-size:18px}
+.card .add{background:var(--brand);color:#fff;border-radius:8px;padding:10px;font-weight:700}
+.card .add:active{transform:scale(.98)}
+footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--mute);font-size:14px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;max-width:92vw;width:max-content;transition:.25s;z-index:30;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(15,6,14,.94);display:grid;place-items:center;padding:20px;z-index:40}
+.modal[hidden]{display:none}
+.box{background:var(--card);border-radius:12px;padding:30px;max-width:400px;text-align:center}
+.box h2{font-size:28px;margin-bottom:10px}
+.box p{color:var(--mute);margin:0 0 22px}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.box button{border-radius:8px;padding:11px 20px;font-weight:700}
+.yes{background:var(--brand);color:#fff}.no{background:var(--soft);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="box">
+    <h2 id="gt">Вам есть 18 лет?</h2>
+    <p id="gp">Сайт содержит товары для взрослых. Продолжая, вы подтверждаете совершеннолетие.</p>
+    <div class="row"><button class="yes" id="yes">Мне есть 18</button><button class="no" id="no">Мне нет 18</button></div>
+  </div>
+</div>
+
+<header>
+  <div class="logo">Med<span> Shop</span></div>
+  <button class="cartbtn" id="cart">Корзина: 0</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Интернет-магазин товаров для взрослых</h1>
+    <p>Вибраторы, товары для пар, аксессуары, смазки и бельё. Дискретная упаковка, описание материалов и размеров у каждого товара.</p>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="Категории">
+    <button aria-pressed="true" data-c="all">Все товары</button>
+    <button aria-pressed="false" data-c="vib">Вибраторы</button>
+    <button aria-pressed="false" data-c="pair">Для пар</button>
+    <button aria-pressed="false" data-c="acc">Аксессуары</button>
+    <button aria-pressed="false" data-c="care">Смазки и уход</button>
+    <button aria-pressed="false" data-c="wear">Бельё</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© 2026 Med Shop. Только для лиц старше 18 лет.<br><strong>Сайт шуточный, заказы не принимаются.</strong></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var items=[
+ {n:"Классический вибратор",d:"Медицинский силикон, длина 19 см, 10 режимов вибрации, зарядка по USB, водонепроницаемый корпус.",p:3490,c:"vib",l:"Вибраторы",g:["#b8265f","#6b1840"]},
+ {n:"Мини-вибратор",d:"Компактный размер 9 см, силикон, 5 режимов, тихий мотор, чехол для хранения.",p:1890,c:"vib",l:"Вибраторы",g:["#8a3fa0","#44205a"]},
+ {n:"Вибромассажёр-жезл",d:"Гибкая головка, 8 скоростей, питание от сети, длина 32 см.",p:4990,c:"vib",l:"Вибраторы",g:["#c2417a","#701a46"]},
+ {n:"Вибратор для пар",d:"Эластичное кольцо с вибрацией, силикон, диаметр растягивается до 4 см, зарядка по USB.",p:2290,c:"pair",l:"Для пар",g:["#d0486e","#7a1f3d"]},
+ {n:"Подарочный набор для двоих",d:"Массажная свеча, масло 50 мл, маска для глаз и карточки с идеями.",p:2790,c:"pair",l:"Для пар",g:["#a83a6e","#5a1c45"]},
+ {n:"Вагинальные шарики",d:"Набор из 2 шариков, силикон, вес 28 г и 45 г, шнурок для извлечения.",p:1490,c:"acc",l:"Аксессуары",g:["#7a4a9e","#3e2260"]},
+ {n:"Анальная пробка, размер S",d:"Силикон, длина 8 см, диаметр 2,5 см, широкое основание-ограничитель.",p:1290,c:"acc",l:"Аксессуары",g:["#9b3069","#4d1840"]},
+ {n:"Мягкие наручники",d:"Искусственная кожа с мягкой подкладкой, регулируемый размер, быстрое снятие.",p:1590,c:"acc",l:"Аксессуары",g:["#6e2a52","#331228"]},
+ {n:"Смазка на водной основе",d:"Объём 100 мл, без запаха, подходит для латекса и силикона.",p:590,c:"care",l:"Смазки и уход",g:["#c85a86","#7d2a52"]},
+ {n:"Массажное масло",d:"Объём 150 мл, натуральные масла, нейтральный аромат, не оставляет пятен.",p:790,c:"care",l:"Смазки и уход",g:["#b06a8e","#643250"]},
+ {n:"Очиститель для игрушек",d:"Спрей 150 мл, антибактериальный состав, без спирта.",p:490,c:"care",l:"Смазки и уход",g:["#8f5a9e","#4a2a60"]},
+ {n:"Кружевной комплект белья",d:"Бюстгальтер и трусики, чёрное кружево, размеры S–XL.",p:2190,c:"wear",l:"Бельё",g:["#4a2040","#1f0d1c"]}
+];
+var refusals=[
+ "Заказы на сайте не принимаются.",
+ "Оформить покупку невозможно: касса не работает.",
+ "Этот товар нельзя купить. Здесь вообще ничего нельзя купить.",
+ "Корзина не принимает товары."
+];
+var k=0,grid=document.getElementById("grid"),toast=document.getElementById("toast"),tt;
+function fmt(n){return n.toLocaleString("ru-RU")+" ₽"}
+function say(t){toast.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},2800)}
+function render(c){
+  grid.innerHTML="";
+  items.forEach(function(it){
+    if(c!=="all"&&it.c!==c)return;
+    var a=document.createElement("article");a.className="card";
+    a.innerHTML='<div class="pic" style="background:linear-gradient(145deg,'+it.g[0]+','+it.g[1]+')"></div><h3></h3><p></p><div class="price">'+fmt(it.p)+'</div><button class="add">В корзину</button>';
+    a.querySelector(".pic").textContent=it.l;
+    a.querySelector("h3").textContent=it.n;a.querySelector("p").textContent=it.d;
+    a.querySelector(".add").onclick=function(){say(refusals[k++%refusals.length])};
+    grid.appendChild(a);
+  });
+}
+document.getElementById("filters").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  render(b.dataset.c);
+};
+document.getElementById("cart").onclick=function(){say("Корзина пуста.")};
+document.getElementById("yes").onclick=function(){document.getElementById("gate").hidden=true};
+document.getElementById("no").onclick=function(){
+  document.getElementById("gt").textContent="Доступ закрыт";
+  document.getElementById("gp").textContent="Сайт предназначен только для совершеннолетних. Закройте эту страницу.";
+};
+render("all");
+</script>
+</body>
+</html>
